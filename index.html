@@ -29,7 +29,7 @@ footer{max-width:1400px;margin:0 auto 25px;padding:0 22px;color:var(--muted);fon
 @media(max-width:900px){main{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}main{padding:14px}.panel{padding:14px}}
 </style></head>
 <body>
-<header><div class="brand">مدیریت سازمانی <small>سامانه داخلی مجموعه</small></div><div><button class="secondary" onclick="exportData()">خروجی پشتیبان</button> <button class="secondary" onclick="document.getElementById('importFile').click()">بازیابی</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header>
+<header><div class="brand">مدیریت سازمانی <small>سامانه داخلی مجموعه</small></div><div><button class="secondary" onclick="exportData()">خروجی پشتیبان</button> <button class="secondary" onclick="loadPublishedData(true)">دریافت نسخه آنلاین</button> <button class="secondary" onclick="document.getElementById('importFile').click()">بازیابی</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header>
 <main>
 <section>
 <div class="topstats">
@@ -53,7 +53,7 @@ footer{max-width:1400px;margin:0 auto 25px;padding:0 22px;color:var(--muted);fon
 <div class="card"><h2>ثبت گزارش روزانه</h2><div class="field"><label>نام فرد</label><select id="reportPerson"></select></div><div class="field"><label>امروز چه کارهایی انجام شد؟</label><textarea id="reportDone" placeholder="شرح فعالیت‌های امروز"></textarea></div><div class="field"><label>چه کارهایی باقی مانده؟</label><textarea id="reportPending" placeholder="کارهای ناتمام"></textarea></div><div class="field"><label>موانع و مشکلات</label><textarea id="reportBlock" placeholder="در صورت وجود"></textarea></div><div class="field"><label>پیشرفت امروز: <b id="progressLabel">۵۰٪</b></label><input id="reportProgress" type="range" min="0" max="100" step="5" value="50" oninput="document.getElementById('progressLabel').textContent=this.value+'٪'"></div><button style="width:100%" onclick="addReport()">ثبت گزارش</button></div>
 </aside>
 </main>
-<footer>نسخه نمونه اولیه — داده‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند. برای استفاده هم‌زمان چند نفر، اتصال سرور و پایگاه داده و انتشار امن لازم است.</footer>
+<footer>نسخه آزمایشی — اطلاعات هنگام باز شدن از فایل data.json خوانده می‌شوند. پس از تغییرات، خروجی پشتیبان بگیر و فایل را با نام data.json در GitHub جایگزین کن تا برای همه منتشر شود.</footer>
 <div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">افزودن</h3><div id="modalBody"></div><div class="actions"><button onclick="saveModal()">ذخیره</button><button class="secondary" onclick="closeModal()">انصراف</button></div></div></div>
 <script>
 const initial={id:'root',type:'unit',name:'مدیر گروه',title:'مدیر گروه',children:[
@@ -63,10 +63,12 @@ const initial={id:'root',type:'unit',name:'مدیر گروه',title:'مدیر گ
 {id:'biz2',type:'unit',name:'گروه کسب‌وکار ۲ (اسباب‌بازی)',children:[]},
 {id:'writers',type:'unit',name:'گروه نویسندگان',children:[]}
 ]};
-let state=JSON.parse(localStorage.getItem('orgAppData')||'null')||{tree:initial,tasks:[],reports:[]};
+let state={tree:initial,tasks:[],reports:[]};
+const DATA_URL='./data.json';
+async function loadPublishedData(showMessage=false){try{const response=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('data.json not found');const d=await response.json();if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw new Error('invalid data');state=d;selected='root';render();if(showMessage)alert('آخرین اطلاعات منتشرشده بارگذاری شد.');return true}catch(err){const saved=JSON.parse(localStorage.getItem('orgAppData')||'null');if(saved?.tree&&Array.isArray(saved.tasks)&&Array.isArray(saved.reports)){state=saved;render();if(showMessage)alert('فایل آنلاین در دسترس نبود؛ اطلاعات ذخیره‌شده در این مرورگر بارگذاری شد.');return false}state={tree:initial,tasks:[],reports:[]};render();if(showMessage)alert('فایل data.json پیدا نشد. ابتدا آن را کنار index.html در GitHub بارگذاری کن.');return false}}
 let selected='root',tab='tasks',modalMode='',modalParent='',editingId=null;
 const $=id=>document.getElementById(id);
-function save(){localStorage.setItem('orgAppData',JSON.stringify(state));render()}
+function save(){localStorage.setItem('orgAppData',JSON.stringify(state));render()} // تغییرات تا زمان انتشار، پیش‌نویس همین مرورگر هستند.
 function find(id,n=state.tree){if(n.id===id)return n;for(const c of n.children||[]){const x=find(id,c);if(x)return x}return null}
 function parentOf(id,n=state.tree){for(const c of n.children||[]){if(c.id===id)return n;const x=parentOf(id,c);if(x)return x}return null}
 function allNodes(n=state.tree,a=[]){a.push(n);(n.children||[]).forEach(c=>allNodes(c,a));return a}
@@ -101,7 +103,7 @@ function deleteNode(id){if(!confirm('این مورد و زیرمجموعه‌ه�
 function changeTask(id,k,v){let t=state.tasks.find(x=>x.id===id);if(!t)return;t[k]=k==='progress'?Math.max(0,Math.min(100,+v||0)):v;if(k==='status'&&v==='done')t.progress=100;save()}
 function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);save()}
 function addReport(){let person=$('reportPerson').value,done=$('reportDone').value.trim();if(!person||!done){alert('نام فرد و شرح فعالیت را وارد کن.');return}state.reports.push({id:'r'+Date.now(),person,date:new Date().toLocaleDateString('fa-IR'),done,pending:$('reportPending').value,block:$('reportBlock').value,progress:+$('reportProgress').value});$('reportDone').value=$('reportPending').value=$('reportBlock').value='';showTab('reports');selected=person;save()}
-function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='organizational-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='data.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw 0;state=d;selected='root';save();alert('اطلاعات بازیابی شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
-render();
+loadPublishedData();
 </script></body></html>
