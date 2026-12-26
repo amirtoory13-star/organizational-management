@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سامانه مدیریت سازمانی</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--accent:#5667d8;--soft:#eef0ff;--green:#16845b;--amber:#b7791f;--red:#c04444}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}
+header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-size:18px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:5px}
+button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#f0f2f7;color:#39445a}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
+main{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns: minmax(0,1fr) 330px;gap:18px}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2,.card h2{font-size:16px;margin:0 0 14px}
+.topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:23px;display:block;margin-bottom:5px}.stat span{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tree{overflow:auto;min-height:400px;padding:12px 4px}.node{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:5px;cursor:pointer;min-width:170px;max-width:260px;text-align:right}.node:hover,.node.selected{border-color:var(--accent);background:var(--soft)}
+.node-wrap{position:relative;display:inline-block;vertical-align:top}
+.hover-tasks{display:none;position:absolute;right:8px;top:calc(100% + 3px);z-index:8;width:250px;max-width:80vw;background:#20283a;color:#fff;border-radius:11px;padding:11px 13px;box-shadow:0 10px 28px #17203335;font-size:12px;line-height:1.8;pointer-events:none}
+.node-wrap:hover .hover-tasks{display:block}
+.hover-tasks b{display:block;color:#d9ddff;margin-bottom:4px;font-size:11px}
+.hover-task-line{overflow-wrap:anywhere}
+.node .dot{width:9px;height:9px;border-radius:50%;background:#a2a9bb;flex:none}.node .ntext{min-width:0}.node strong{display:block;font-size:13px;overflow-wrap:anywhere}.node small{color:var(--muted);font-size:11px}.children{border-right:1px solid #dce1ec;margin-right:22px;padding-right:14px}
+.side{display:flex;flex-direction:column;gap:14px}.muted{color:var(--muted)}.person-head{display:flex;align-items:center;gap:12px}.avatar{width:42px;height:42px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-weight:bold;font-size:18px}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:#59647a}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:9px;padding:10px;background:white;color:var(--ink);width:100%;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.pill{display:inline-block;padding:4px 8px;border-radius:20px;font-size:11px;background:#f0f2f7;color:#59647a}.progress{height:7px;background:#edf0f5;border-radius:8px;overflow:hidden}.progress i{height:100%;display:block;background:var(--accent)}.task{padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task-title{font-weight:700;margin-bottom:6px}.task-meta{font-size:11px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:7px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button{padding:8px 11px}.tabs button.active{background:var(--accent)}.tabs button:not(.active){background:#f0f2f7;color:#48536a}
+.report{border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0}.report p{margin:6px 0;line-height:1.8}.empty{color:var(--muted);text-align:center;padding:25px 10px;font-size:13px}
+footer{max-width:1400px;margin:0 auto 25px;padding:0 22px;color:var(--muted);font-size:11px}
+.modal{position:fixed;inset:0;background:#11182766;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.open{display:flex}.modalbox{background:#fff;border-radius:16px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modalbox h3{margin:0 0 12px}
+@media(max-width:900px){main{grid-template-columns:1fr}.topstats{grid-template-columns:repeat(2,1fr)}header{padding:13px 16px}main{padding:14px}.panel{padding:14px}}
+</style></head>
+<body>
+<header><div class="brand">مدیریت سازمانی <small>سامانه داخلی مجموعه</small></div><div><button class="secondary" onclick="exportData()">خروجی پشتیبان</button> <button class="secondary" onclick="document.getElementById('importFile').click()">بازیابی</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div></header>
+<main>
+<section>
+<div class="topstats">
+ <div class="stat"><b id="peopleCount">۰</b><span>افراد ثبت‌شده</span></div>
+ <div class="stat"><b id="unitCount">۰</b><span>واحدها و زیرمجموعه‌ها</span></div>
+ <div class="stat"><b id="taskCount">۰</b><span>کل وظایف</span></div>
+ <div class="stat"><b id="doneCount">۰</b><span>وظایف انجام‌شده</span></div>
+</div>
+<div class="panel">
+ <h2>چارت سازمانی</h2>
+ <div class="toolbar"><button onclick="openAdd('unit')">＋ افزودن زیرمجموعه</button><button class="secondary" onclick="openAdd('person')">＋ افزودن فرد به واحد</button><button class="secondary" onclick="openAdd('task')">＋ ثبت وظیفه</button></div>
+ <div class="tree" id="tree"></div>
+</div>
+<div class="panel" style="margin-top:16px">
+ <div class="tabs"><button class="active" id="tasksTab" onclick="showTab('tasks')">وظایف</button><button id="reportsTab" onclick="showTab('reports')">گزارش‌های روزانه</button></div>
+ <div id="workArea"></div>
+</div>
+</section>
+<aside class="side">
+<div class="card" id="detail"><h2>جزئیات</h2><div class="empty">برای دیدن اطلاعات، یک واحد یا فرد را از چارت انتخاب کن.</div></div>
+<div class="card"><h2>ثبت گزارش روزانه</h2><div class="field"><label>نام فرد</label><select id="reportPerson"></select></div><div class="field"><label>امروز چه کارهایی انجام شد؟</label><textarea id="reportDone" placeholder="شرح فعالیت‌های امروز"></textarea></div><div class="field"><label>چه کارهایی باقی مانده؟</label><textarea id="reportPending" placeholder="کارهای ناتمام"></textarea></div><div class="field"><label>موانع و مشکلات</label><textarea id="reportBlock" placeholder="در صورت وجود"></textarea></div><div class="field"><label>پیشرفت امروز: <b id="progressLabel">۵۰٪</b></label><input id="reportProgress" type="range" min="0" max="100" step="5" value="50" oninput="document.getElementById('progressLabel').textContent=this.value+'٪'"></div><button style="width:100%" onclick="addReport()">ثبت گزارش</button></div>
+</aside>
+</main>
+<footer>نسخه نمونه اولیه — داده‌ها فعلاً فقط در همین مرورگر ذخیره می‌شوند. برای استفاده هم‌زمان چند نفر، اتصال سرور و پایگاه داده و انتشار امن لازم است.</footer>
+<div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle">افزودن</h3><div id="modalBody"></div><div class="actions"><button onclick="saveModal()">ذخیره</button><button class="secondary" onclick="closeModal()">انصراف</button></div></div></div>
+<script>
+const initial={id:'root',type:'unit',name:'مدیر گروه',title:'مدیر گروه',children:[
+{id:'illus',type:'unit',name:'بخش تصویرسازی',children:[]},
+{id:'biz1',type:'unit',name:'گروه کسب‌وکار ۱ (آخرین نگهبان)',children:[
+{id:'mkt',type:'unit',name:'مارکتینگ و تبلیغات',children:[]},{id:'comic',type:'unit',name:'ترجمه کمیک',children:[]},{id:'school',type:'unit',name:'مدرسه و کارگاه',children:[]},{id:'market',type:'unit',name:'بازارچه و فروش',children:[]},{id:'audio',type:'unit',name:'داستان صوتی',children:[]}]},
+{id:'biz2',type:'unit',name:'گروه کسب‌وکار ۲ (اسباب‌بازی)',children:[]},
+{id:'writers',type:'unit',name:'گروه نویسندگان',children:[]}
+]};
+let state=JSON.parse(localStorage.getItem('orgAppData')||'null')||{tree:initial,tasks:[],reports:[]};
+let selected='root',tab='tasks',modalMode='',modalParent='',editingId=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem('orgAppData',JSON.stringify(state));render()}
+function find(id,n=state.tree){if(n.id===id)return n;for(const c of n.children||[]){const x=find(id,c);if(x)return x}return null}
+function parentOf(id,n=state.tree){for(const c of n.children||[]){if(c.id===id)return n;const x=parentOf(id,c);if(x)return x}return null}
+function allNodes(n=state.tree,a=[]){a.push(n);(n.children||[]).forEach(c=>allNodes(c,a));return a}
+function people(){return allNodes().filter(n=>n.type==='person')}
+function units(){return allNodes().filter(n=>n.type==='unit')}
+function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
+function renderTree(n,depth=0){let hover='';if(n.type==='person'){let ts=state.tasks.filter(t=>t.owner===n.id);let titles=[...new Set(ts.map(t=>t.title).filter(Boolean))];hover=`<div class="hover-tasks"><b>عنوان کلی وظایف</b>${titles.length?titles.map(x=>`<div class="hover-task-line">• ${esc(x)}</div>`).join(''):'<div class="hover-task-line muted">هنوز وظیفه‌ای ثبت نشده</div>'}</div>`}let s=`<div style="margin-right:${depth?18:0}px"><div class="node-wrap"><div class="node ${selected===n.id?'selected':''}" onclick="selectNode('${n.id}')"><span class="dot" style="background:${n.type==='person'?'#22a06b':'#8792aa'}"></span><span class="ntext"><strong>${esc(n.name)}</strong><small>${n.type==='person'?'عضو تیم':(n.title||'واحد سازمانی')}</small></span></div>${hover}</div>`;if(n.children?.length)s+=`<div class="children">${n.children.map(c=>renderTree(c,depth+1)).join('')}</div>`;return s+'</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){ $('tree').innerHTML=renderTree(state.tree);$('peopleCount').textContent=fa(people().length);$('unitCount').textContent=fa(units().length);$('taskCount').textContent=fa(state.tasks.length);$('doneCount').textContent=fa(state.tasks.filter(t=>t.status==='done').length);$('reportPerson').innerHTML=people().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');renderDetail();renderWork()}
+function selectNode(id){selected=id;render()}
+function renderDetail(){let n=find(selected),el=$('detail');if(!n)return;let isP=n.type==='person',tasks=state.tasks.filter(t=>t.owner===n.id||t.members?.includes(n.id)),done=tasks.filter(t=>t.status==='done').length,avg=tasks.length?Math.round(tasks.reduce((a,t)=>a+(+t.progress||0),0)/tasks.length):0;
+el.innerHTML=`<h2>${isP?'صفحه عملکرد فرد':'جزئیات واحد'}</h2><div class="person-head"><div class="avatar">${isP?'ف':'وا'}</div><div><b>${esc(n.name)}</b><div class="muted" style="font-size:11px">${esc(n.title|| (isP?'عضو تیم':'واحد سازمانی'))}</div></div></div>
+${isP?`<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px"><div class="stat"><b>${fa(avg)}٪</b><span>میانگین پیشرفت وظایف</span></div><div class="stat"><b>${fa(done)}</b><span>وظایف تکمیل‌شده</span></div></div>`:''}
+<div class="muted" style="font-size:12px;margin-top:12px">زیرمجموعه‌ها: ${fa((n.children||[]).length)} · وظایف مرتبط: ${fa(tasks.length)}</div>
+<div class="actions"><button onclick="openAdd('unit','${n.id}')" ${isP?'disabled':''}>افزودن زیرمجموعه</button><button class="secondary" onclick="openAdd('person','${n.id}')" ${isP?'disabled':''}>افزودن فرد</button><button class="secondary" onclick="editNode('${n.id}')">ویرایش</button><button class="danger" onclick="deleteNode('${n.id}')" ${n.id==='root'?'disabled':''}>حذف</button></div>`;
+}
+function showTab(t){tab=t;$('tasksTab').classList.toggle('active',t==='tasks');$('reportsTab').classList.toggle('active',t==='reports');renderWork()}
+function renderWork(){let area=$('workArea');if(tab==='tasks'){let list=state.tasks.filter(t=>{let n=find(selected);return selected==='root'||t.owner===selected||t.members?.includes(selected)|| (n?.type==='unit'&&t.unit===selected)});area.innerHTML=list.length?list.map(t=>`<div class="task"><div class="task-title">${esc(t.title)}</div><div class="progress"><i style="width:${t.progress||0}%"></i></div><div class="task-meta"><span>مسئول: ${esc(find(t.owner)?.name||'—')}</span><span>مهلت: ${esc(t.due||'—')}</span><span class="pill">${statusFa(t.status)}</span><span>${fa(t.progress||0)}٪</span></div><div class="actions"><select onchange="changeTask('${t.id}','status',this.value)"><option value="todo" ${t.status==='todo'?'selected':''}>انجام‌نشده</option><option value="doing" ${t.status==='doing'?'selected':''}>در حال انجام</option><option value="done" ${t.status==='done'?'selected':''}>انجام‌شده</option></select><input aria-label="درصد پیشرفت" type="number" min="0" max="100" value="${t.progress||0}" style="width:85px;border:1px solid var(--line);border-radius:8px;padding:7px" onchange="changeTask('${t.id}','progress',this.value)"><button class="danger" onclick="deleteTask('${t.id}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز وظیفه‌ای ثبت نشده است.</div>'}
+else{let list=state.reports.filter(r=>selected==='root'||r.person===selected);area.innerHTML=list.length?list.slice().reverse().map(r=>`<div class="report"><b>${esc(find(r.person)?.name||'فرد حذف‌شده')} · ${esc(r.date)}</b><p>${esc(r.done)}</p><div class="muted">باقی‌مانده: ${esc(r.pending||'—')}<br>موانع: ${esc(r.block||'—')}<br>پیشرفت روز: ${fa(r.progress)}٪</div></div>`).join(''):'<div class="empty">گزارشی برای نمایش وجود ندارد.</div>'}}
+function statusFa(s){return s==='done'?'انجام‌شده':s==='doing'?'در حال انجام':'انجام‌نشده'}
+function openAdd(mode,parent=selected){modalMode=mode;modalParent=parent;editingId=null;$('modalTitle').textContent=mode==='unit'?'افزودن زیرمجموعه':mode==='person'?'افزودن فرد':'ثبت وظیفه';let body='';
+if(mode==='unit'||mode==='person')body=`<div class="field"><label>${mode==='unit'?'نام واحد یا زیرمجموعه':'نام فرد'}</label><input id="fName" placeholder="نام را وارد کنید" oninput="document.getElementById('livePreview').textContent=this.value||'پیش‌نمایش نام'"></div><div class="field"><label>عنوان / مسئولیت</label><input id="fTitle" placeholder="عنوان سازمانی یا مسئولیت"></div><div class="pill" id="livePreview">پیش‌نمایش نام</div>`;
+else body=`<div class="field"><label>عنوان وظیفه</label><input id="fTask" placeholder="شرح کوتاه وظیفه"></div><div class="field"><label>واحد مربوطه</label><select id="fUnit">${units().map(u=>`<option value="${u.id}" ${u.id===parent?'selected':''}>${esc(u.name)}</option>`).join('')}</select></div><div class="field"><label>مسئول</label><select id="fOwner">${people().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label>مهلت</label><input id="fDue" type="date"></div><div class="field"><label>اعضای همکار</label><select id="fMembers" multiple>${people().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>`;
+$('modalBody').innerHTML=body;$('modal').classList.add('open')}
+function editNode(id){let n=find(id);modalMode='edit';editingId=id;$('modalTitle').textContent='ویرایش اطلاعات';$('modalBody').innerHTML=`<div class="field"><label>نام</label><input id="fName" value="${esc(n.name)}"></div><div class="field"><label>عنوان / مسئولیت</label><input id="fTitle" value="${esc(n.title||'')}"></div>`;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function saveModal(){if(modalMode==='unit'||modalMode==='person'){let name=$('fName').value.trim();if(!name){$('fName').focus();return}let node={id:'n'+Date.now(),type:modalMode,name,title:$('fTitle').value.trim(),children:[]};let p=find(modalParent);if(!p||p.type==='person')return;p.children.push(node);selected=node.id}
+else if(modalMode==='edit'){let n=find(editingId);n.name=$('fName').value.trim()||n.name;n.title=$('fTitle').value.trim()}
+else if(modalMode==='task'){let title=$('fTask').value.trim();if(!title)return;let members=[...$('fMembers').selectedOptions].map(o=>o.value);state.tasks.push({id:'t'+Date.now(),title,unit:$('fUnit').value,owner:$('fOwner').value,members,due:$('fDue').value,status:'todo',progress:0})}
+closeModal();save()}
+function deleteNode(id){if(!confirm('این مورد و زیرمجموعه‌هایش حذف شود؟'))return;let p=parentOf(id);if(p)p.children=p.children.filter(c=>c.id!==id);let ids=new Set();function collect(n){ids.add(n.id);(n.children||[]).forEach(collect)}collect(find(id));state.tasks=state.tasks.filter(t=>!ids.has(t.owner)&&!ids.has(t.unit));state.reports=state.reports.filter(r=>!ids.has(r.person));selected=p?.id||'root';save()}
+function changeTask(id,k,v){let t=state.tasks.find(x=>x.id===id);if(!t)return;t[k]=k==='progress'?Math.max(0,Math.min(100,+v||0)):v;if(k==='status'&&v==='done')t.progress=100;save()}
+function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);save()}
+function addReport(){let person=$('reportPerson').value,done=$('reportDone').value.trim();if(!person||!done){alert('نام فرد و شرح فعالیت را وارد کن.');return}state.reports.push({id:'r'+Date.now(),person,date:new Date().toLocaleDateString('fa-IR'),done,pending:$('reportPending').value,block:$('reportBlock').value,progress:+$('reportProgress').value});$('reportDone').value=$('reportPending').value=$('reportBlock').value='';showTab('reports');selected=person;save()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='organizational-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw 0;state=d;selected='root';save();alert('اطلاعات بازیابی شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+render();
+</script></body></html>
