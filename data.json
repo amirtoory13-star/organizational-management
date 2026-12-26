@@ -1,0 +1,94 @@
+{
+  "tree": {
+    "id": "root",
+    "type": "unit",
+    "name": "مدیر گروه",
+    "title": "مدیر گروه",
+    "children": [
+      {
+        "id": "illus",
+        "type": "unit",
+        "name": "بخش تصویرسازی",
+        "children": [
+          {
+            "id": "n1798244429022",
+            "type": "unit",
+            "name": "خانم ضرغام",
+            "title": "مدیر بخش تصویرسازی",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "biz1",
+        "type": "unit",
+        "name": "گروه کسب‌وکار ۱ (آخرین نگهبان)",
+        "children": [
+          {
+            "id": "mkt",
+            "type": "unit",
+            "name": "مارکتینگ و تبلیغات",
+            "children": []
+          },
+          {
+            "id": "comic",
+            "type": "unit",
+            "name": "ترجمه کمیک",
+            "children": []
+          },
+          {
+            "id": "school",
+            "type": "unit",
+            "name": "مدرسه و کارگاه",
+            "children": []
+          },
+          {
+            "id": "market",
+            "type": "unit",
+            "name": "بازارچه و فروش",
+            "children": []
+          },
+          {
+            "id": "audio",
+            "type": "unit",
+            "name": "داستان صوتی",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "biz2",
+        "type": "unit",
+        "name": "گروه کسب‌وکار ۲ (اسباب‌بازی)",
+        "children": [
+          {
+            "id": "n1798244452190",
+            "type": "unit",
+            "name": "خانم کاشانی",
+            "title": "مدیر بخش اسباب بازی",
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "writers",
+        "type": "unit",
+        "name": "گروه نویسندگان",
+        "children": []
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1798244496230",
+      "title": "مدیریت کسب و کار",
+      "unit": "n1798244452190",
+      "owner": "",
+      "members": [],
+      "due": "",
+      "status": "todo",
+      "progress": 0
+    }
+  ],
+  "reports": []
+}
