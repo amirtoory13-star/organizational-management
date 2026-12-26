@@ -9,7 +9,46 @@
         "id": "illus",
         "type": "unit",
         "name": "بخش تصویرسازی",
-        "children": []
+        "children": [
+          {
+            "id": "n1798244429022",
+            "type": "unit",
+            "name": "خانم ضرغام",
+            "title": "مدیر بخش تصویرسازی",
+            "children": []
+          },
+          {
+            "id": "n1798246024662",
+            "type": "unit",
+            "name": "خانم معمار",
+            "title": "",
+            "children": [
+              {
+                "id": "n1798246036956",
+                "type": "unit",
+                "name": "خانم شاه ولایتی",
+                "title": "از شنبه",
+                "children": [
+                  {
+                    "id": "n1798246048085",
+                    "type": "unit",
+                    "name": "آقای طوری",
+                    "title": "شاهنامه",
+                    "children": [
+                      {
+                        "id": "n1798246070574",
+                        "type": "unit",
+                        "name": "خانم چنگیزی",
+                        "title": "",
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "biz1",
@@ -20,31 +59,79 @@
             "id": "mkt",
             "type": "unit",
             "name": "مارکتینگ و تبلیغات",
-            "children": []
+            "children": [
+              {
+                "id": "n1798245852989",
+                "type": "unit",
+                "name": "خانم شاه ولایتی",
+                "title": "",
+                "children": [
+                  {
+                    "id": "n1798245865326",
+                    "type": "unit",
+                    "name": "خانم برزگر",
+                    "title": "",
+                    "children": []
+                  }
+                ]
+              }
+            ]
           },
           {
             "id": "comic",
             "type": "unit",
             "name": "ترجمه کمیک",
-            "children": []
+            "children": [
+              {
+                "id": "n1798245879981",
+                "type": "unit",
+                "name": "خانم عزیزی نسب",
+                "title": "",
+                "children": []
+              }
+            ]
           },
           {
             "id": "school",
             "type": "unit",
             "name": "مدرسه و کارگاه",
-            "children": []
+            "children": [
+              {
+                "id": "n1798245891278",
+                "type": "unit",
+                "name": "خانم صنیعی",
+                "title": "",
+                "children": []
+              }
+            ]
           },
           {
             "id": "market",
             "type": "unit",
             "name": "بازارچه و فروش",
-            "children": []
+            "children": [
+              {
+                "id": "n1798245960965",
+                "type": "unit",
+                "name": "خانم نجفی",
+                "title": "",
+                "children": []
+              }
+            ]
           },
           {
             "id": "audio",
             "type": "unit",
             "name": "داستان صوتی",
-            "children": []
+            "children": [
+              {
+                "id": "n1798245971382",
+                "type": "unit",
+                "name": "خانم اردستانی",
+                "title": "",
+                "children": []
+              }
+            ]
           }
         ]
       },
@@ -52,7 +139,38 @@
         "id": "biz2",
         "type": "unit",
         "name": "گروه کسب‌وکار ۲ (اسباب‌بازی)",
-        "children": []
+        "children": [
+          {
+            "id": "n1798244452190",
+            "type": "unit",
+            "name": "خانم کاشانی",
+            "title": "مدیر بخش اسباب بازی",
+            "children": []
+          },
+          {
+            "id": "n1798245407958",
+            "type": "unit",
+            "name": "خانم معمار",
+            "title": "محصول آیینه کاری",
+            "children": [
+              {
+                "id": "n1798245454078",
+                "type": "unit",
+                "name": "خانم چنگیزی",
+                "title": "بوردگیم/ کارت بازی",
+                "children": [
+                  {
+                    "id": "n1798245477270",
+                    "type": "unit",
+                    "name": "آقای طوری",
+                    "title": "بوردگیم",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "id": "writers",
@@ -60,23 +178,39 @@
         "name": "گروه نویسندگان",
         "children": [
           {
-            "id": "n1798247940870",
+            "id": "n1798245591550",
             "type": "unit",
-            "name": "1",
-            "title": "",
+            "name": "خانم عزیزی نسب",
+            "title": "مدیر/ داستان بی آرزو",
             "children": [
               {
-                "id": "n1798247944406",
+                "id": "n1798245607454",
                 "type": "unit",
-                "name": "1",
-                "title": "",
+                "name": "خانم بنانی",
+                "title": "داستان شاهنامه",
                 "children": [
                   {
-                    "id": "n1798247947278",
+                    "id": "n1798245687429",
                     "type": "unit",
-                    "name": "1",
-                    "title": "",
-                    "children": []
+                    "name": "خانم خاکسارپور",
+                    "title": "داستان نیمه شعبان",
+                    "children": [
+                      {
+                        "id": "n1798245709501",
+                        "type": "unit",
+                        "name": "خانم فرجی",
+                        "title": "داستان وصله های ناجور",
+                        "children": [
+                          {
+                            "id": "n1798245762734",
+                            "type": "unit",
+                            "name": "خانم طهماسبی",
+                            "title": "طرح داستان آناهیتا",
+                            "children": []
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               }
@@ -86,6 +220,17 @@
       }
     ]
   },
-  "tasks": [],
+  "tasks": [
+    {
+      "id": "t1798244496230",
+      "title": "مدیریت کسب و کار",
+      "unit": "n1798244452190",
+      "owner": "",
+      "members": [],
+      "due": "",
+      "status": "todo",
+      "progress": 0
+    }
+  ],
   "reports": []
 }
