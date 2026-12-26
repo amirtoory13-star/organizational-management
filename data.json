@@ -15,7 +15,38 @@
         "id": "biz1",
         "type": "unit",
         "name": "گروه کسب‌وکار ۱ (آخرین نگهبان)",
-        "children": []
+        "children": [
+          {
+            "id": "mkt",
+            "type": "unit",
+            "name": "مارکتینگ و تبلیغات",
+            "children": []
+          },
+          {
+            "id": "comic",
+            "type": "unit",
+            "name": "ترجمه کمیک",
+            "children": []
+          },
+          {
+            "id": "school",
+            "type": "unit",
+            "name": "مدرسه و کارگاه",
+            "children": []
+          },
+          {
+            "id": "market",
+            "type": "unit",
+            "name": "بازارچه و فروش",
+            "children": []
+          },
+          {
+            "id": "audio",
+            "type": "unit",
+            "name": "داستان صوتی",
+            "children": []
+          }
+        ]
       },
       {
         "id": "biz2",
