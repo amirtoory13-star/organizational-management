@@ -4,15 +4,35 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سامانه مدیریت سازمانی</title>
 <style>
-:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--accent:#5667d8;--soft:#eef0ff;--green:#16845b;--amber:#b7791f;--red:#c04444}
+:root{--bg:#eaf2ff;--card:#fff;--ink:#172033;--muted:#758096;--line:#e6eaf1;--accent:#2457a6;--soft:#edf4ff;--green:#16845b;--amber:#c18b16;--red:#c04444;--gold:#e5b93f}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,"Segoe UI",sans-serif;font-size:14px}
 header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
 .brand{font-size:18px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:5px}
 button,input,textarea,select{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#f0f2f7;color:#39445a}button.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
 main{max-width:1400px;margin:auto;padding:22px;display:grid;grid-template-columns: minmax(0,1fr) 330px;gap:18px}
-.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2,.card h2{font-size:16px;margin:0 0 14px}
+.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.panel h2,.card h2{font-size:16px;margin:0 0 14px}
 .topstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{font-size:23px;display:block;margin-bottom:5px}.stat span{color:var(--muted);font-size:12px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tree{overflow:auto;min-height:400px;padding:12px 4px}.node{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:5px;cursor:pointer;min-width:170px;max-width:260px;text-align:right}.node:hover,.node.selected{border-color:var(--accent);background:var(--soft)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tree{overflow:auto;min-height:400px;padding:12px 4px}.node{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;margin:5px;cursor:pointer;min-width:170px;max-width:260px;text-align:right}.node:hover,.node.selected{border-color:var(--branch-accent,var(--accent));background:var(--branch-soft,var(--soft));box-shadow:0 3px 12px #17203312}
+.node{border-top:3px solid var(--branch-accent,#2457a6);transition:background .16s,border-color .16s,box-shadow .16s}
+.node.root-node{--branch-accent:#2457a6;--branch-soft:#edf4ff;border:2px solid #2457a6;border-bottom:4px solid #e5b93f;font-weight:800}
+.node.branch-0{--branch-accent:#3267b2;--branch-soft:#eaf2ff}
+.node.branch-1{--branch-accent:#bd8a13;--branch-soft:#fff6d9}
+.node.branch-2{--branch-accent:#238477;--branch-soft:#e8f6f3}
+.node.branch-3{--branch-accent:#7359ad;--branch-soft:#f1edfb}
+.node .dot{background:var(--branch-accent,#8792aa)!important}
+.node .expand-mark{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--branch-soft,#edf4ff);color:var(--branch-accent,var(--accent));font-weight:800;font-size:15px;flex:none}
+.children{border-right:2px solid var(--branch-accent,#dce1ec);margin-right:22px;padding-right:14px}
+.tree-hint{font-size:11px;color:var(--muted);margin:0 0 10px 6px}
+.root-branches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
+.root-branches.vertical{grid-template-columns:minmax(0,1fr);max-width:560px;margin-inline:auto}
+.root-branches>.branch-column{min-width:0;margin:0!important}
+.root-branches .node{min-width:0;max-width:100%;width:100%;margin:4px 0}
+.root-branches .children{margin-right:12px;padding-right:10px}
+.layout-toggle{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.layout-toggle button{padding:7px 11px}
+.layout-toggle .active{background:#e5b93f;color:#26344d}
+@media(max-width:850px){.root-branches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.root-branches{grid-template-columns:1fr}.root-branches.vertical{max-width:none}}
 .node-wrap{position:relative;display:inline-block;vertical-align:top}
 .hover-tasks{display:none;position:absolute;right:8px;top:calc(100% + 3px);z-index:8;width:250px;max-width:80vw;background:#20283a;color:#fff;border-radius:11px;padding:11px 13px;box-shadow:0 10px 28px #17203335;font-size:12px;line-height:1.8;pointer-events:none}
 .node-wrap:hover .hover-tasks{display:block}
@@ -41,7 +61,7 @@ footer{max-width:1400px;margin:0 auto 25px;padding:0 22px;color:var(--muted);fon
 <div class="panel">
  <h2>چارت سازمانی</h2>
  <div class="toolbar"><button onclick="openAdd('unit')">＋ افزودن زیرمجموعه</button><button class="secondary" onclick="openAdd('person')">＋ افزودن فرد به واحد</button><button class="secondary" onclick="openAdd('task')">＋ ثبت وظیفه</button></div>
- <div class="tree" id="tree"></div>
+ <div class="tree-hint">برای باز کردن یا بستن هر شاخه، روی کارت آن کلیک کن.</div><div class="layout-toggle"><span class="muted">چیدمان شاخه‌ها:</span><button type="button" id="layoutHorizontal" class="active" onclick="setTreeLayout('horizontal')">کنار هم</button><button type="button" id="layoutVertical" class="secondary" onclick="setTreeLayout('vertical')">زیر هم</button></div><div class="tree" id="tree"></div>
 </div>
 <div class="panel" style="margin-top:16px">
  <div class="tabs"><button class="active" id="tasksTab" onclick="showTab('tasks')">وظایف</button><button id="reportsTab" onclick="showTab('reports')">گزارش‌های روزانه</button></div>
@@ -65,7 +85,7 @@ const initial={id:'root',type:'unit',name:'مدیر گروه',title:'مدیر گ
 ]};
 let state={tree:initial,tasks:[],reports:[]};
 const DATA_URL='./data.json';
-async function loadPublishedData(showMessage=false){try{const response=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('data.json not found');const d=await response.json();if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw new Error('invalid data');state=d;selected='root';render();if(showMessage)alert('آخرین اطلاعات منتشرشده بارگذاری شد.');return true}catch(err){const saved=JSON.parse(localStorage.getItem('orgAppData')||'null');if(saved?.tree&&Array.isArray(saved.tasks)&&Array.isArray(saved.reports)){state=saved;render();if(showMessage)alert('فایل آنلاین در دسترس نبود؛ اطلاعات ذخیره‌شده در این مرورگر بارگذاری شد.');return false}state={tree:initial,tasks:[],reports:[]};render();if(showMessage)alert('فایل data.json پیدا نشد. ابتدا آن را کنار index.html در GitHub بارگذاری کن.');return false}}
+async function loadPublishedData(showMessage=false){try{const response=await fetch(DATA_URL+'?v='+Date.now(),{cache:'no-store'});if(!response.ok)throw new Error('data.json not found');const d=await response.json();if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw new Error('invalid data');state=d;selected='root';expanded.clear();expanded.add('root');render();if(showMessage)alert('آخرین اطلاعات منتشرشده بارگذاری شد.');return true}catch(err){const saved=JSON.parse(localStorage.getItem('orgAppData')||'null');if(saved?.tree&&Array.isArray(saved.tasks)&&Array.isArray(saved.reports)){state=saved;expanded.clear();expanded.add('root');render();if(showMessage)alert('فایل آنلاین در دسترس نبود؛ اطلاعات ذخیره‌شده در این مرورگر بارگذاری شد.');return false}state={tree:initial,tasks:[],reports:[]};expanded.clear();expanded.add('root');render();if(showMessage)alert('فایل data.json پیدا نشد. ابتدا آن را کنار index.html در GitHub بارگذاری کن.');return false}}
 let selected='root',tab='tasks',modalMode='',modalParent='',editingId=null;
 const $=id=>document.getElementById(id);
 function save(){localStorage.setItem('orgAppData',JSON.stringify(state));render()} // تغییرات تا زمان انتشار، پیش‌نویس همین مرورگر هستند.
@@ -75,10 +95,19 @@ function allNodes(n=state.tree,a=[]){a.push(n);(n.children||[]).forEach(c=>allNo
 function people(){return allNodes().filter(n=>n.type==='person')}
 function units(){return allNodes().filter(n=>n.type==='unit')}
 function fa(n){return String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
-function renderTree(n,depth=0){let hover='';if(n.type==='person'){let ts=state.tasks.filter(t=>t.owner===n.id);let titles=[...new Set(ts.map(t=>t.title).filter(Boolean))];hover=`<div class="hover-tasks"><b>عنوان کلی وظایف</b>${titles.length?titles.map(x=>`<div class="hover-task-line">• ${esc(x)}</div>`).join(''):'<div class="hover-task-line muted">هنوز وظیفه‌ای ثبت نشده</div>'}</div>`}let s=`<div style="margin-right:${depth?18:0}px"><div class="node-wrap"><div class="node ${selected===n.id?'selected':''}" onclick="selectNode('${n.id}')"><span class="dot" style="background:${n.type==='person'?'#22a06b':'#8792aa'}"></span><span class="ntext"><strong>${esc(n.name)}</strong><small>${n.type==='person'?'عضو تیم':(n.title||'واحد سازمانی')}</small></span></div>${hover}</div>`;if(n.children?.length)s+=`<div class="children">${n.children.map(c=>renderTree(c,depth+1)).join('')}</div>`;return s+'</div>'}
+const expanded=new Set(['root']);
+let treeLayout=localStorage.getItem('orgTreeLayout')||'horizontal';
+function setTreeLayout(mode){treeLayout=mode;localStorage.setItem('orgTreeLayout',mode);render()}
+function renderTree(n,depth=0,branchIndex=-1){let hover='';if(n.type==='person'){let ts=state.tasks.filter(t=>t.owner===n.id);let titles=[...new Set(ts.map(t=>t.title).filter(Boolean))];hover=`<div class="hover-tasks"><b>عنوان کلی وظایف</b>${titles.length?titles.map(x=>`<div class="hover-task-line">• ${esc(x)}</div>`).join(''):'<div class="hover-task-line muted">هنوز وظیفه‌ای ثبت نشده</div>'}</div>`}
+let kids=n.children||[],hasKids=kids.length>0,opened=expanded.has(n.id),branchClass=n.id==='root'?'root-node':(depth===1?`branch-${branchIndex}`:(branchIndex>=0?`branch-${branchIndex}`:''));
+let mark=hasKids?`<span class="expand-mark" aria-hidden="true">${opened?'−':'+'}</span>`:'';
+let s=`<div style="margin-right:${depth?18:0}px"><div class="node-wrap"><div class="node ${branchClass} ${selected===n.id?'selected':''}" onclick="selectNode('${n.id}')">${mark}<span class="dot" style="background:${n.type==='person'?'#22a06b':'#8792aa'}"></span><span class="ntext"><strong>${esc(n.name)}</strong><small>${n.type==='person'?'عضو تیم':(n.title||'واحد سازمانی')}${hasKids?` · ${fa(kids.length)} زیرمجموعه`:''}</small></span></div>${hover}</div>`;
+if(hasKids&&opened){if(n.id==='root')s+=`<div class="root-branches ${treeLayout==='vertical'?'vertical':''}">${kids.map((c,i)=>`<div class="branch-column">${renderTree(c,depth+1,i)}</div>`).join('')}</div>`;else s+=`<div class="children">${kids.map((c,i)=>renderTree(c,depth+1,branchIndex)).join('')}</div>`;}
+return s+'</div>'}
+
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){ $('tree').innerHTML=renderTree(state.tree);$('peopleCount').textContent=fa(people().length);$('unitCount').textContent=fa(units().length);$('taskCount').textContent=fa(state.tasks.length);$('doneCount').textContent=fa(state.tasks.filter(t=>t.status==='done').length);$('reportPerson').innerHTML=people().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');renderDetail();renderWork()}
-function selectNode(id){selected=id;render()}
+function render(){ $('tree').innerHTML=renderTree(state.tree);$('layoutHorizontal').classList.toggle('active',treeLayout==='horizontal');$('layoutHorizontal').classList.toggle('secondary',treeLayout!=='horizontal');$('layoutVertical').classList.toggle('active',treeLayout==='vertical');$('layoutVertical').classList.toggle('secondary',treeLayout!=='vertical');$('peopleCount').textContent=fa(people().length);$('unitCount').textContent=fa(units().length);$('taskCount').textContent=fa(state.tasks.length);$('doneCount').textContent=fa(state.tasks.filter(t=>t.status==='done').length);$('reportPerson').innerHTML=people().map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');renderDetail();renderWork()}
+function selectNode(id){let n=find(id);selected=id;if(n?.children?.length){if(expanded.has(id))expanded.delete(id);else expanded.add(id)}render()}
 function renderDetail(){let n=find(selected),el=$('detail');if(!n)return;let isP=n.type==='person',tasks=state.tasks.filter(t=>t.owner===n.id||t.members?.includes(n.id)),done=tasks.filter(t=>t.status==='done').length,avg=tasks.length?Math.round(tasks.reduce((a,t)=>a+(+t.progress||0),0)/tasks.length):0;
 el.innerHTML=`<h2>${isP?'صفحه عملکرد فرد':'جزئیات واحد'}</h2><div class="person-head"><div class="avatar">${isP?'ف':'وا'}</div><div><b>${esc(n.name)}</b><div class="muted" style="font-size:11px">${esc(n.title|| (isP?'عضو تیم':'واحد سازمانی'))}</div></div></div>
 ${isP?`<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:15px"><div class="stat"><b>${fa(avg)}٪</b><span>میانگین پیشرفت وظایف</span></div><div class="stat"><b>${fa(done)}</b><span>وظایف تکمیل‌شده</span></div></div>`:''}
@@ -95,7 +124,7 @@ else body=`<div class="field"><label>عنوان وظیفه</label><input id="fTa
 $('modalBody').innerHTML=body;$('modal').classList.add('open')}
 function editNode(id){let n=find(id);modalMode='edit';editingId=id;$('modalTitle').textContent='ویرایش اطلاعات';$('modalBody').innerHTML=`<div class="field"><label>نام</label><input id="fName" value="${esc(n.name)}"></div><div class="field"><label>عنوان / مسئولیت</label><input id="fTitle" value="${esc(n.title||'')}"></div>`;$('modal').classList.add('open')}
 function closeModal(){$('modal').classList.remove('open')}
-function saveModal(){if(modalMode==='unit'||modalMode==='person'){let name=$('fName').value.trim();if(!name){$('fName').focus();return}let node={id:'n'+Date.now(),type:modalMode,name,title:$('fTitle').value.trim(),children:[]};let p=find(modalParent);if(!p||p.type==='person')return;p.children.push(node);selected=node.id}
+function saveModal(){if(modalMode==='unit'||modalMode==='person'){let name=$('fName').value.trim();if(!name){$('fName').focus();return}let node={id:'n'+Date.now(),type:modalMode,name,title:$('fTitle').value.trim(),children:[]};let p=find(modalParent);if(!p||p.type==='person')return;p.children.push(node);expanded.add(modalParent);if(modalMode==='unit')expanded.add(node.id);selected=node.id}
 else if(modalMode==='edit'){let n=find(editingId);n.name=$('fName').value.trim()||n.name;n.title=$('fTitle').value.trim()}
 else if(modalMode==='task'){let title=$('fTask').value.trim();if(!title)return;let members=[...$('fMembers').selectedOptions].map(o=>o.value);state.tasks.push({id:'t'+Date.now(),title,unit:$('fUnit').value,owner:$('fOwner').value,members,due:$('fDue').value,status:'todo',progress:0})}
 closeModal();save()}
@@ -104,6 +133,6 @@ function changeTask(id,k,v){let t=state.tasks.find(x=>x.id===id);if(!t)return;t[
 function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);save()}
 function addReport(){let person=$('reportPerson').value,done=$('reportDone').value.trim();if(!person||!done){alert('نام فرد و شرح فعالیت را وارد کن.');return}state.reports.push({id:'r'+Date.now(),person,date:new Date().toLocaleDateString('fa-IR'),done,pending:$('reportPending').value,block:$('reportBlock').value,progress:+$('reportProgress').value});$('reportDone').value=$('reportPending').value=$('reportBlock').value='';showTab('reports');selected=person;save()}
 function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='data.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw 0;state=d;selected='root';save();alert('اطلاعات بازیابی شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.tree||!Array.isArray(d.tasks)||!Array.isArray(d.reports))throw 0;state=d;selected='root';expanded.clear();expanded.add('root');save();alert('اطلاعات بازیابی شد.')}catch{alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
 loadPublishedData();
 </script></body></html>
